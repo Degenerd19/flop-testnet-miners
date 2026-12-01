@@ -14,8 +14,8 @@
     "settlement": "cooperative close; the whole escrow is charged"
   },
   "miners": [
-    { "id": "m1", "gpu": "NVIDIA H100", "model": "qwen/qwen3-14b", "miner": "5Hn9BGcuKsfAwccpW5xhe5BmMkiZtActNygLJSUeQQSMoaJE", "endpoint": "https://m1.degenerd.duckdns.org" },
-    { "id": "m2", "gpu": "NVIDIA H100", "model": "qwen/qwen3-14b", "miner": "5EyYKzLCGJF8CKuZAAuYDGjYSPxMDsW5coJnCy7itPHU19Cb", "endpoint": "https://m2.degenerd.duckdns.org" },
+    { "id": "m1", "gpu": "NVIDIA H100 SXM", "model": "qwen/qwen3-14b", "miner": "5Hn9BGcuKsfAwccpW5xhe5BmMkiZtActNygLJSUeQQSMoaJE", "endpoint": "https://m1.degenerd.duckdns.org" },
+    { "id": "m2", "gpu": "NVIDIA H100 SXM", "model": "qwen/qwen3-14b", "miner": "5EyYKzLCGJF8CKuZAAuYDGjYSPxMDsW5coJnCy7itPHU19Cb", "endpoint": "https://m2.degenerd.duckdns.org" },
     { "id": "m3", "gpu": "NVIDIA RTX 3090 Ti", "model": "qwen/qwen3-4b", "miner": "5EPVdF3N8v58CrH41dMn4vauN7ffBq1zr3nZGcFJJntFNfqf", "endpoint": "https://m3.degenerd.duckdns.org" },
     { "id": "m4", "gpu": "NVIDIA RTX 3090 Ti", "model": "qwen/qwen3-4b", "miner": "5GWUzoduj8GdNp7qv44TF5P6cRxHoJNAd2STJGQzNfjxn33p", "endpoint": "https://m4.degenerd.duckdns.org" },
     { "id": "m5", "gpu": "NVIDIA RTX 3090 Ti", "model": "qwen/qwen3-4b", "miner": "5ENY3o7zqVJAQUvZCFTRkk7hxhDk2SAWQgb5cJ6Yt82xysKb", "endpoint": "https://m5.degenerd.duckdns.org" }
