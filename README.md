@@ -8,14 +8,14 @@ Copy one command, get your answer and a settled payment on FLOP Testnet.
 ```bash
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   session run --via force \
-  --miner 5EPVdF3N8v58CrH41dMn4vauN7ffBq1zr3nZGcFJJntFNfqf \
-  --endpoint https://m3.degenerd.duckdns.org \
-  --model qwen/qwen3-4b \
+  --miner 5EyYKzLCGJF8CKuZAAuYDGjYSPxMDsW5coJnCy7itPHU19Cb \
+  --endpoint https://m2.degenerd.duckdns.org \
+  --model qwen/qwen3-14b \
   --max-flop 3.5 --max-duration 1200 --max-tokens 256 \
   --prompt "In three sentences, how does a heat pump work?" --json
 ```
 
-That is all. You get JSON with the reply, the channel and the settlement transaction.
+That is all: an NVIDIA H100 answers with Qwen3-14B. You get JSON with the reply, the channel and the settlement transaction.
 
 ## 2. Or pick another miner
 
@@ -59,7 +59,7 @@ Ask the official faucet for test FLOP:
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD faucet request
 ```
 
-The faucet gives 1 FLOP on the first claim, then 10 FLOP once the previous grant has paid for inference ([live limits](https://faucet.flop.network/limits)). With a fresh 1 FLOP grant, run the command above with `--max-flop 0.9`.
+The faucet gives 1 FLOP on the first claim, then 10 FLOP once the previous grant has paid for inference ([live limits](https://faucet.flop.network/limits)). With a fresh 1 FLOP grant, take m3, m4 or m5 and use `--max-flop 0.9`.
 
 No `flop` on your machine? The official CLI image is listed in <https://flop.network/releases.json>. Replace the word `flop` with the line below, and use `--keystore /k/agent.json`:
 
@@ -69,7 +69,7 @@ docker run --rm --network host -e FLOP_KEY_PASSWORD -v "$PWD/agent.json:/k/agent
 
 ## The rules, in four lines
 
-- **3.5 FLOP or more per session** (`--max-flop 3.5`). A first session with a fresh 1 FLOP grant is welcome at `--max-flop 0.9`.
+- **3.5 FLOP or more per session** (`--max-flop 3.5`). A first session with a fresh 1 FLOP grant is welcome on m3, m4 or m5 at `--max-flop 0.9`.
 - One question per session, `--via force`, `--max-duration 1200`.
 - The whole escrow is charged when the session settles. Let the command finish: its last step is the settlement.
 - If the command says the escrow is too low for this miner, raise `--max-flop` and run it again.
@@ -77,7 +77,7 @@ docker run --rm --network host -e FLOP_KEY_PASSWORD -v "$PWD/agent.json:/k/agent
 ## Check that a miner is ready
 
 ```bash
-curl -s -X POST https://m3.degenerd.duckdns.org/session/info-proof \
+curl -s -X POST https://m2.degenerd.duckdns.org/session/info-proof \
   -H 'content-type: application/json' \
   -d '{"challenge":"00112233445566778899aabbccddeeff00112233445566778899aabbccddeeff"}'
 ```
