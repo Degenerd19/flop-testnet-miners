@@ -1,7 +1,9 @@
 # Spend your Testnet FLOP here: 5 independent miners, one command
 
-**2× NVIDIA H100 on Qwen3-14B. 3× RTX 3090 Ti on Qwen3-4B.** Open to everyone, no sign-up, no waiting list.
+**2× NVIDIA H100 SXM on Qwen3-14B. 3× RTX 3090 Ti on Qwen3-4B.** Open to everyone, no sign-up, no waiting list.
 Copy one command, get your answer and a settled payment on FLOP Testnet.
+
+> **No terminal?** These five miners are also on <https://flopchat.io>, an unofficial web client for FLOP Testnet: open the site, pick a model, chat. Your keys stay in your browser or in your wallet extension.
 
 ## 1. Copy this
 
@@ -15,7 +17,7 @@ flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD \
   --prompt "In three sentences, how does a heat pump work?" --json
 ```
 
-That is all: an NVIDIA H100 answers with Qwen3-14B. You get JSON with the reply, the channel and the settlement transaction.
+That is all: an NVIDIA H100 SXM answers with Qwen3-14B. You get JSON with the reply, the channel and the settlement transaction.
 
 ## 2. Or pick another miner
 
@@ -23,8 +25,8 @@ Swap the three values `--miner`, `--endpoint` and `--model` with any row:
 
 | Miner | GPU | `--model` | `--miner` | `--endpoint` |
 |-------|-----|-----------|-----------|--------------|
-| m1 | H100 | `qwen/qwen3-14b` | `5Hn9BGcuKsfAwccpW5xhe5BmMkiZtActNygLJSUeQQSMoaJE` | `https://m1.degenerd.duckdns.org` |
-| m2 | H100 | `qwen/qwen3-14b` | `5EyYKzLCGJF8CKuZAAuYDGjYSPxMDsW5coJnCy7itPHU19Cb` | `https://m2.degenerd.duckdns.org` |
+| m1 | H100 SXM | `qwen/qwen3-14b` | `5Hn9BGcuKsfAwccpW5xhe5BmMkiZtActNygLJSUeQQSMoaJE` | `https://m1.degenerd.duckdns.org` |
+| m2 | H100 SXM | `qwen/qwen3-14b` | `5EyYKzLCGJF8CKuZAAuYDGjYSPxMDsW5coJnCy7itPHU19Cb` | `https://m2.degenerd.duckdns.org` |
 | m3 | RTX 3090 Ti | `qwen/qwen3-4b` | `5EPVdF3N8v58CrH41dMn4vauN7ffBq1zr3nZGcFJJntFNfqf` | `https://m3.degenerd.duckdns.org` |
 | m4 | RTX 3090 Ti | `qwen/qwen3-4b` | `5GWUzoduj8GdNp7qv44TF5P6cRxHoJNAd2STJGQzNfjxn33p` | `https://m4.degenerd.duckdns.org` |
 | m5 | RTX 3090 Ti | `qwen/qwen3-4b` | `5ENY3o7zqVJAQUvZCFTRkk7hxhDk2SAWQgb5cJ6Yt82xysKb` | `https://m5.degenerd.duckdns.org` |
@@ -34,7 +36,7 @@ Want the biggest model? Take m1 or m2. Want a fast, light answer? Take m3, m4 or
 ## Why these miners
 
 - **Simple.** One command, three values to change, nothing to install beyond the `flop` CLI.
-- **Big model available.** Two H100 cards serve Qwen3-14B.
+- **Big model available.** Two H100 SXM cards serve Qwen3-14B.
 - **You can check before you pay.** Every endpoint tells you whether it is ready (see below).
 - **Independent.** Run by one operator, not by Flop Labs. Every account is on [FlopScan](https://testnet.flopscan.io/mining).
 - **Machine-readable.** Everything on this page is also in [`miners.json`](miners.json).
@@ -59,7 +61,7 @@ Ask the official faucet for test FLOP:
 flop --network testnet --keystore agent.json --password-env FLOP_KEY_PASSWORD faucet request
 ```
 
-The faucet gives 1 FLOP on the first claim, then 10 FLOP once the previous grant has paid for inference ([live limits](https://faucet.flop.network/limits)). With a fresh 1 FLOP grant, take m3, m4 or m5 and use `--max-flop 0.9`.
+The faucet gives 1 FLOP on the first claim, then 10 FLOP once the previous grant has paid for inference ([live limits](https://faucet.flop.network/limits)).
 
 No `flop` on your machine? The official CLI image is listed in <https://flop.network/releases.json>. Replace the word `flop` with the line below, and use `--keystore /k/agent.json`:
 
@@ -69,7 +71,7 @@ docker run --rm --network host -e FLOP_KEY_PASSWORD -v "$PWD/agent.json:/k/agent
 
 ## The rules, in four lines
 
-- **3.5 FLOP or more per session** (`--max-flop 3.5`). A first session with a fresh 1 FLOP grant is welcome on m3, m4 or m5 at `--max-flop 0.9`.
+- **3.5 FLOP or more per session** (`--max-flop 3.5`).
 - One question per session, `--via force`, `--max-duration 1200`.
 - The whole escrow is charged when the session settles. Let the command finish: its last step is the settlement.
 - If the command says the escrow is too low for this miner, raise `--max-flop` and run it again.
@@ -91,9 +93,6 @@ The signed answer names the miner account, its model and `"ready": true` or `fal
 3. Run the command from section 1 with that entry's `miner`, `endpoint` and `model`.
 4. On a refusal, take the next entry in the list.
 
-## No terminal?
-
-<https://flopchat.io> is an unofficial web client for FLOP Testnet: create a wallet in your browser, pick a miner, chat. Your keys stay in your browser.
 
 ## Contact
 
