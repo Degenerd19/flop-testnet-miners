@@ -9,8 +9,8 @@
     "open_path": "force",
     "turns_per_session": 1,
     "max_duration_seconds": 1200,
-    "min_escrow_flop": 3.5,
-    "min_escrow_note": "Below about 3.1 FLOP a one-turn session costs the miner more in fees than it earns, so please escrow 3.5 FLOP or more.",
+    "min_escrow_flop": 3.1,
+    "min_escrow_note": "Below about 3.1 FLOP a one-turn session costs the miner more in fees than it earns. A filter refuses escrows below 3.1 FLOP x the current fee multiplier.",
     "settlement": "cooperative close; the whole escrow is charged"
   },
   "miners": [
